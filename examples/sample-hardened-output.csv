@@ -1,0 +1,2 @@
+organization,runtime,network_egress,score,grade,verdict,finding_id,severity,points_lost,fix
+Example AI Platform,microvm,none,100.0,A,HARDENED,,,,

@@ -1,0 +1,11 @@
+{
+  "organization": "Example AI Platform",
+  "runtime": "microvm",
+  "network_egress": "none",
+  "score": 100.0,
+  "grade": "A",
+  "verdict": "HARDENED",
+  "checks_passed": 20,
+  "checks_total": 20,
+  "findings": []
+}

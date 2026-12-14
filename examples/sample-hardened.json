@@ -1,0 +1,38 @@
+{
+  "organization": "Example AI Platform",
+  "sandbox": {
+    "runtime": "microvm",
+    "network_egress": "none",
+    "dns_filtering": true,
+    "filesystem": {
+      "read_only_root": true,
+      "writable_paths": [
+        "/workspace",
+        "/tmp"
+      ],
+      "host_mounts": []
+    },
+    "process": {
+      "run_as_root": false,
+      "privileged": false,
+      "capabilities": [],
+      "seccomp": true,
+      "no_new_privileges": true
+    },
+    "resources": {
+      "cpu_limit": true,
+      "memory_limit_mb": 2048,
+      "timeout_seconds": 300,
+      "max_processes": 64
+    },
+    "secrets": {
+      "env_secrets_present": false,
+      "redaction": true
+    },
+    "monitoring": {
+      "audit_logging": true,
+      "egress_alerts": true,
+      "kill_switch": true
+    }
+  }
+}

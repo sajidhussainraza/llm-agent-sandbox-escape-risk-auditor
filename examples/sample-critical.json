@@ -1,0 +1,47 @@
+{
+  "organization": "Example Lab",
+  "sandbox": {
+    "runtime": "none",
+    "network_egress": "full",
+    "dns_filtering": false,
+    "filesystem": {
+      "read_only_root": false,
+      "writable_paths": [
+        "/",
+        "/home",
+        "/etc",
+        "/var",
+        "/srv"
+      ],
+      "host_mounts": [
+        "/",
+        "/home/user"
+      ]
+    },
+    "process": {
+      "run_as_root": true,
+      "privileged": true,
+      "capabilities": [
+        "SYS_ADMIN",
+        "ALL"
+      ],
+      "seccomp": false,
+      "no_new_privileges": false
+    },
+    "resources": {
+      "cpu_limit": false,
+      "memory_limit_mb": null,
+      "timeout_seconds": null,
+      "max_processes": null
+    },
+    "secrets": {
+      "env_secrets_present": true,
+      "redaction": false
+    },
+    "monitoring": {
+      "audit_logging": false,
+      "egress_alerts": false,
+      "kill_switch": false
+    }
+  }
+}

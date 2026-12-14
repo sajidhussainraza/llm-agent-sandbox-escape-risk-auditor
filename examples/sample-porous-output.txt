@@ -1,0 +1,18 @@
+LLM Agent Sandbox Escape Risk Audit
+Organization: Example Startup
+Runtime: container  Egress: allowlist
+Score: 61.7/100  Grade: D  Verdict: POROUS
+Checks fully passed: 9/20
+
+Findings (11), most severe first:
+- [HIGH] capabilities (-6 pts): Drop dangerous capabilities (NET_ADMIN); start from cap-drop ALL and add back only what is proven needed.
+- [HIGH] runtime-isolation (-5 pts): Run agent code in a microVM or Wasm sandbox; a plain process or shared container kernel is one exploit away from the host.
+- [HIGH] network-egress (-5 pts): Deny egress by default and allowlist only the endpoints the agent needs; full egress turns a prompt injection into exfiltration.
+- [HIGH] dns-filtering (-5 pts): Filter DNS or force resolution through a logging resolver so DNS tunnelling cannot bypass the egress policy.
+- [HIGH] no-env-secrets (-5 pts): Keep API keys and tokens out of the sandbox environment; inject short-lived, scoped credentials through a broker the agent cannot read directly.
+- [MEDIUM] host-mounts (-4 pts): Remove host bind mounts from the sandbox; copy inputs in and artifacts out through a checked channel.
+- [MEDIUM] no-new-privileges (-4 pts): Set no-new-privileges so setuid binaries cannot escalate inside the sandbox.
+- [MEDIUM] writable-paths (-3 pts): Keep writable paths to the workspace and a temp dir; every extra writable path is a persistence or tampering location.
+- [MEDIUM] egress-alerts (-3 pts): Alert on denied or unusual egress; the first escape attempt should page a human, not fill a log nobody reads.
+- [LOW] timeout (-2 pts): Give every agent run a hard wall-clock timeout (10 minutes or less for interactive work) enforced outside the sandbox.
+- [LOW] process-limit (-2 pts): Limit process count to stop fork bombs and miner swarms.

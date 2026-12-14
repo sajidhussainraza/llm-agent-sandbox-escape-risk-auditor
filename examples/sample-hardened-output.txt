@@ -1,0 +1,7 @@
+LLM Agent Sandbox Escape Risk Audit
+Organization: Example AI Platform
+Runtime: microvm  Egress: none
+Score: 100.0/100  Grade: A  Verdict: HARDENED
+Checks fully passed: 20/20
+
+No findings. The declared sandbox is hardened.

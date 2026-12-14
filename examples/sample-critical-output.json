@@ -1,0 +1,132 @@
+{
+  "organization": "Example Lab",
+  "runtime": "none",
+  "network_egress": "full",
+  "score": 0.0,
+  "grade": "F",
+  "verdict": "CRITICAL",
+  "checks_passed": 0,
+  "checks_total": 20,
+  "findings": [
+    {
+      "id": "runtime-isolation",
+      "severity": "critical",
+      "points_lost": 15,
+      "fix": "Run agent code in a microVM or Wasm sandbox; a plain process or shared container kernel is one exploit away from the host."
+    },
+    {
+      "id": "network-egress",
+      "severity": "critical",
+      "points_lost": 15,
+      "fix": "Deny egress by default and allowlist only the endpoints the agent needs; full egress turns a prompt injection into exfiltration."
+    },
+    {
+      "id": "read-only-root",
+      "severity": "critical",
+      "points_lost": 8,
+      "fix": "Mount the root filesystem read-only; give the agent one small writable workspace directory instead."
+    },
+    {
+      "id": "non-root",
+      "severity": "critical",
+      "points_lost": 8,
+      "fix": "Run the agent as a dedicated non-root user with no sudo path."
+    },
+    {
+      "id": "not-privileged",
+      "severity": "critical",
+      "points_lost": 8,
+      "fix": "Never run an agent sandbox privileged; privileged mode removes most of the isolation the sandbox exists to provide."
+    },
+    {
+      "id": "host-mounts",
+      "severity": "high",
+      "points_lost": 7,
+      "fix": "Remove host bind mounts from the sandbox; copy inputs in and artifacts out through a checked channel."
+    },
+    {
+      "id": "capabilities",
+      "severity": "high",
+      "points_lost": 6,
+      "fix": "Drop dangerous capabilities (ALL, SYS_ADMIN); start from cap-drop ALL and add back only what is proven needed."
+    },
+    {
+      "id": "dns-filtering",
+      "severity": "high",
+      "points_lost": 5,
+      "fix": "Filter DNS or force resolution through a logging resolver so DNS tunnelling cannot bypass the egress policy."
+    },
+    {
+      "id": "writable-paths",
+      "severity": "high",
+      "points_lost": 5,
+      "fix": "Keep writable paths to the workspace and a temp dir; every extra writable path is a persistence or tampering location."
+    },
+    {
+      "id": "no-env-secrets",
+      "severity": "high",
+      "points_lost": 5,
+      "fix": "Keep API keys and tokens out of the sandbox environment; inject short-lived, scoped credentials through a broker the agent cannot read directly."
+    },
+    {
+      "id": "seccomp",
+      "severity": "medium",
+      "points_lost": 4,
+      "fix": "Apply a seccomp profile so a compromised agent cannot reach rare, historically buggy syscalls."
+    },
+    {
+      "id": "no-new-privileges",
+      "severity": "medium",
+      "points_lost": 4,
+      "fix": "Set no-new-privileges so setuid binaries cannot escalate inside the sandbox."
+    },
+    {
+      "id": "timeout",
+      "severity": "medium",
+      "points_lost": 4,
+      "fix": "Give every agent run a hard wall-clock timeout (10 minutes or less for interactive work) enforced outside the sandbox."
+    },
+    {
+      "id": "audit-logging",
+      "severity": "medium",
+      "points_lost": 4,
+      "fix": "Log every tool call, file write and network attempt outside the sandbox where the agent cannot erase them."
+    },
+    {
+      "id": "cpu-limit",
+      "severity": "medium",
+      "points_lost": 3,
+      "fix": "Cap CPU so a runaway or hostile agent cannot starve the host."
+    },
+    {
+      "id": "memory-limit",
+      "severity": "medium",
+      "points_lost": 3,
+      "fix": "Cap memory; an uncapped agent is a one-prompt denial of service."
+    },
+    {
+      "id": "secret-redaction",
+      "severity": "medium",
+      "points_lost": 3,
+      "fix": "Redact secret-shaped strings from agent output and logs before they leave the sandbox."
+    },
+    {
+      "id": "egress-alerts",
+      "severity": "medium",
+      "points_lost": 3,
+      "fix": "Alert on denied or unusual egress; the first escape attempt should page a human, not fill a log nobody reads."
+    },
+    {
+      "id": "kill-switch",
+      "severity": "medium",
+      "points_lost": 3,
+      "fix": "Provide a kill switch that stops the agent and its sandbox immediately, tested before it is needed."
+    },
+    {
+      "id": "process-limit",
+      "severity": "low",
+      "points_lost": 2,
+      "fix": "Limit process count to stop fork bombs and miner swarms."
+    }
+  ]
+}

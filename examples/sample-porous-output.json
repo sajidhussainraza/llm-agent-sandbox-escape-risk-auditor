@@ -1,0 +1,78 @@
+{
+  "organization": "Example Startup",
+  "runtime": "container",
+  "network_egress": "allowlist",
+  "score": 61.7,
+  "grade": "D",
+  "verdict": "POROUS",
+  "checks_passed": 9,
+  "checks_total": 20,
+  "findings": [
+    {
+      "id": "capabilities",
+      "severity": "high",
+      "points_lost": 6,
+      "fix": "Drop dangerous capabilities (NET_ADMIN); start from cap-drop ALL and add back only what is proven needed."
+    },
+    {
+      "id": "runtime-isolation",
+      "severity": "high",
+      "points_lost": 5,
+      "fix": "Run agent code in a microVM or Wasm sandbox; a plain process or shared container kernel is one exploit away from the host."
+    },
+    {
+      "id": "network-egress",
+      "severity": "high",
+      "points_lost": 5,
+      "fix": "Deny egress by default and allowlist only the endpoints the agent needs; full egress turns a prompt injection into exfiltration."
+    },
+    {
+      "id": "dns-filtering",
+      "severity": "high",
+      "points_lost": 5,
+      "fix": "Filter DNS or force resolution through a logging resolver so DNS tunnelling cannot bypass the egress policy."
+    },
+    {
+      "id": "no-env-secrets",
+      "severity": "high",
+      "points_lost": 5,
+      "fix": "Keep API keys and tokens out of the sandbox environment; inject short-lived, scoped credentials through a broker the agent cannot read directly."
+    },
+    {
+      "id": "host-mounts",
+      "severity": "medium",
+      "points_lost": 4,
+      "fix": "Remove host bind mounts from the sandbox; copy inputs in and artifacts out through a checked channel."
+    },
+    {
+      "id": "no-new-privileges",
+      "severity": "medium",
+      "points_lost": 4,
+      "fix": "Set no-new-privileges so setuid binaries cannot escalate inside the sandbox."
+    },
+    {
+      "id": "writable-paths",
+      "severity": "medium",
+      "points_lost": 3,
+      "fix": "Keep writable paths to the workspace and a temp dir; every extra writable path is a persistence or tampering location."
+    },
+    {
+      "id": "egress-alerts",
+      "severity": "medium",
+      "points_lost": 3,
+      "fix": "Alert on denied or unusual egress; the first escape attempt should page a human, not fill a log nobody reads."
+    },
+    {
+      "id": "timeout",
+      "severity": "low",
+      "points_lost": 2,
+      "fix": "Give every agent run a hard wall-clock timeout (10 minutes or less for interactive work) enforced outside the sandbox."
+    },
+    {
+      "id": "process-limit",
+      "severity": "low",
+      "points_lost": 2,
+      "fix": "Limit process count to stop fork bombs and miner swarms."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+organization,runtime,network_egress,score,grade,verdict,finding_id,severity,points_lost,fix
+Example Lab,none,full,0.0,F,CRITICAL,runtime-isolation,critical,15,Run agent code in a microVM or Wasm sandbox; a plain process or shared container kernel is one exploit away from the host.
+Example Lab,none,full,0.0,F,CRITICAL,network-egress,critical,15,Deny egress by default and allowlist only the endpoints the agent needs; full egress turns a prompt injection into exfiltration.
+Example Lab,none,full,0.0,F,CRITICAL,read-only-root,critical,8,Mount the root filesystem read-only; give the agent one small writable workspace directory instead.
+Example Lab,none,full,0.0,F,CRITICAL,non-root,critical,8,Run the agent as a dedicated non-root user with no sudo path.
+Example Lab,none,full,0.0,F,CRITICAL,not-privileged,critical,8,Never run an agent sandbox privileged; privileged mode removes most of the isolation the sandbox exists to provide.
+Example Lab,none,full,0.0,F,CRITICAL,host-mounts,high,7,Remove host bind mounts from the sandbox; copy inputs in and artifacts out through a checked channel.
+Example Lab,none,full,0.0,F,CRITICAL,capabilities,high,6,"Drop dangerous capabilities (ALL, SYS_ADMIN); start from cap-drop ALL and add back only what is proven needed."
+Example Lab,none,full,0.0,F,CRITICAL,dns-filtering,high,5,Filter DNS or force resolution through a logging resolver so DNS tunnelling cannot bypass the egress policy.
+Example Lab,none,full,0.0,F,CRITICAL,writable-paths,high,5,Keep writable paths to the workspace and a temp dir; every extra writable path is a persistence or tampering location.
+Example Lab,none,full,0.0,F,CRITICAL,no-env-secrets,high,5,"Keep API keys and tokens out of the sandbox environment; inject short-lived, scoped credentials through a broker the agent cannot read directly."
+Example Lab,none,full,0.0,F,CRITICAL,seccomp,medium,4,"Apply a seccomp profile so a compromised agent cannot reach rare, historically buggy syscalls."
+Example Lab,none,full,0.0,F,CRITICAL,no-new-privileges,medium,4,Set no-new-privileges so setuid binaries cannot escalate inside the sandbox.
+Example Lab,none,full,0.0,F,CRITICAL,timeout,medium,4,Give every agent run a hard wall-clock timeout (10 minutes or less for interactive work) enforced outside the sandbox.
+Example Lab,none,full,0.0,F,CRITICAL,audit-logging,medium,4,"Log every tool call, file write and network attempt outside the sandbox where the agent cannot erase them."
+Example Lab,none,full,0.0,F,CRITICAL,cpu-limit,medium,3,Cap CPU so a runaway or hostile agent cannot starve the host.
+Example Lab,none,full,0.0,F,CRITICAL,memory-limit,medium,3,Cap memory; an uncapped agent is a one-prompt denial of service.
+Example Lab,none,full,0.0,F,CRITICAL,secret-redaction,medium,3,Redact secret-shaped strings from agent output and logs before they leave the sandbox.
+Example Lab,none,full,0.0,F,CRITICAL,egress-alerts,medium,3,"Alert on denied or unusual egress; the first escape attempt should page a human, not fill a log nobody reads."
+Example Lab,none,full,0.0,F,CRITICAL,kill-switch,medium,3,"Provide a kill switch that stops the agent and its sandbox immediately, tested before it is needed."
+Example Lab,none,full,0.0,F,CRITICAL,process-limit,low,2,Limit process count to stop fork bombs and miner swarms.

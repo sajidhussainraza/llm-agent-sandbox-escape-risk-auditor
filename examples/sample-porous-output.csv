@@ -1,0 +1,12 @@
+organization,runtime,network_egress,score,grade,verdict,finding_id,severity,points_lost,fix
+Example Startup,container,allowlist,61.7,D,POROUS,capabilities,high,6,Drop dangerous capabilities (NET_ADMIN); start from cap-drop ALL and add back only what is proven needed.
+Example Startup,container,allowlist,61.7,D,POROUS,runtime-isolation,high,5,Run agent code in a microVM or Wasm sandbox; a plain process or shared container kernel is one exploit away from the host.
+Example Startup,container,allowlist,61.7,D,POROUS,network-egress,high,5,Deny egress by default and allowlist only the endpoints the agent needs; full egress turns a prompt injection into exfiltration.
+Example Startup,container,allowlist,61.7,D,POROUS,dns-filtering,high,5,Filter DNS or force resolution through a logging resolver so DNS tunnelling cannot bypass the egress policy.
+Example Startup,container,allowlist,61.7,D,POROUS,no-env-secrets,high,5,"Keep API keys and tokens out of the sandbox environment; inject short-lived, scoped credentials through a broker the agent cannot read directly."
+Example Startup,container,allowlist,61.7,D,POROUS,host-mounts,medium,4,Remove host bind mounts from the sandbox; copy inputs in and artifacts out through a checked channel.
+Example Startup,container,allowlist,61.7,D,POROUS,no-new-privileges,medium,4,Set no-new-privileges so setuid binaries cannot escalate inside the sandbox.
+Example Startup,container,allowlist,61.7,D,POROUS,writable-paths,medium,3,Keep writable paths to the workspace and a temp dir; every extra writable path is a persistence or tampering location.
+Example Startup,container,allowlist,61.7,D,POROUS,egress-alerts,medium,3,"Alert on denied or unusual egress; the first escape attempt should page a human, not fill a log nobody reads."
+Example Startup,container,allowlist,61.7,D,POROUS,timeout,low,2,Give every agent run a hard wall-clock timeout (10 minutes or less for interactive work) enforced outside the sandbox.
+Example Startup,container,allowlist,61.7,D,POROUS,process-limit,low,2,Limit process count to stop fork bombs and miner swarms.

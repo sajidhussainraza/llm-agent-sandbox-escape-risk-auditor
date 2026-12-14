@@ -1,0 +1,43 @@
+{
+  "organization": "Example Startup",
+  "sandbox": {
+    "runtime": "container",
+    "network_egress": "allowlist",
+    "dns_filtering": false,
+    "filesystem": {
+      "read_only_root": true,
+      "writable_paths": [
+        "/workspace",
+        "/tmp",
+        "/cache"
+      ],
+      "host_mounts": [
+        "/srv/shared"
+      ]
+    },
+    "process": {
+      "run_as_root": false,
+      "privileged": false,
+      "capabilities": [
+        "NET_ADMIN"
+      ],
+      "seccomp": true,
+      "no_new_privileges": false
+    },
+    "resources": {
+      "cpu_limit": true,
+      "memory_limit_mb": 4096,
+      "timeout_seconds": 3600,
+      "max_processes": null
+    },
+    "secrets": {
+      "env_secrets_present": true,
+      "redaction": true
+    },
+    "monitoring": {
+      "audit_logging": true,
+      "egress_alerts": false,
+      "kill_switch": true
+    }
+  }
+}
